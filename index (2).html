@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ملف ياسر العبدلي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- الخطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <!-- أيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- مكتبة jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- مكتبة Typed.js -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <!-- مكتبة AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <style>
+    :root {
+      --primary: #00b894;
+      --secondary: #2d3436;
+      --light: #f6f8fa;
+      --text: #444;
+      --muted: #6c757d;
+      --card: #fff;
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; scroll-behavior:smooth;}
+    body {background:var(--light); color:var(--text);}
+
+    /* Header */
+    header {position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);box-shadow:0 4px 12px rgba(0,0,0,0.05);z-index:1000;}
+    .navbar {max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 25px;}
+    .logo {font-size:28px;font-weight:900;color:var(--secondary);}
+    .logo span {color:var(--primary);}
+    .nav-links a {margin:0 12px;font-weight:600;color:var(--muted);transition:0.3s;}
+    .nav-links a:hover {color:var(--primary);}
+
+    /* Hero */
+    .hero {display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap-reverse;max-width:1200px;margin:auto;padding:100px 25px;}
+    .hero-text {flex:1;min-width:300px;}
+    .hero-text h1 {font-size:48px;font-weight:900;color:var(--secondary);}
+    .hero-text h1 span {background:linear-gradient(90deg,#00b894,#00cec9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .hero-text p {margin:20px 0 30px;line-height:1.8;color:var(--muted);max-width:500px;}
+    .btn-download {padding:14px 35px;background:var(--primary);color:#fff;border-radius:50px;font-weight:700;cursor:pointer;transition:0.3s;border:none;}
+    .btn-download:hover {background:#00cec9;transform:scale(1.05);}
+    .hero-img img {width:100%;max-width:380px;border-radius:50%;box-shadow:0 15px 40px rgba(0,0,0,0.1);animation:float 6s ease-in-out infinite;}
+    @keyframes float {0%,100%{transform:translateY(0px);}50%{transform:translateY(-12px);}}
+
+    /* Sections */
+    section {padding:100px 25px;max-width:1200px;margin:auto;}
+    .section-title {font-size:32px;font-weight:800;text-align:center;margin-bottom:60px;position:relative;}
+    .section-title::after {content:'';width:80px;height:4px;background:linear-gradient(90deg,#00b894,#00cec9);position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border-radius:5px;}
+
+    /* Skills */
+    .skills-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;}
+    .skill-card {background:var(--card);padding:30px;border-radius:12px;text-align:center;transition:0.3s;}
+    .skill-card:hover {transform:translateY(-6px);box-shadow:0 12px 25px rgba(0,0,0,0.1);}
+    .skill-card i {font-size:36px;color:var(--primary);margin-bottom:12px;}
+
+    /* Projects */
+    .projects-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;}
+    .project-card {background:var(--card);padding:25px;border-radius:12px;transition:0.3s;}
+    .project-card:hover {transform:scale(1.05);box-shadow:0 12px 30px rgba(0,0,0,0.12);}
+
+    /* Timeline */
+    .timeline {position:relative;padding:20px 0;}
+    .timeline::before {content:'';position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--primary);}
+    .timeline-item {position:relative;width:50%;padding:20px 40px;box-sizing:border-box;}
+    .timeline-item:nth-child(odd) {left:0;text-align:right;}
+    .timeline-item:nth-child(even) {left:50%;}
+    .timeline-item::after {content:'';position:absolute;top:20px;left:calc(50% - 10px);width:20px;height:20px;background:var(--card);border:3px solid var(--primary);border-radius:50%;}
+    .timeline-item h3 {margin-bottom:8px;color:var(--secondary);}
+    .timeline-item p {color:var(--muted);}
+
+    /* Contact */
+    .social-links {display:flex;justify-content:center;gap:18px;flex-wrap:wrap;}
+    .social-links a {width:50px;height:50px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--secondary);transition:0.3s;}
+    .social-links a:hover {background:var(--primary);color:#fff;transform:translateY(-6px);}
+
+    /* Footer */
+    footer {background:var(--secondary);color:#fff;text-align:center;padding:25px 0;font-size:15px;}
+
+    /* Scroll to top */
+    #scrollTop {position:fixed;bottom:20px;right:20px;background:var(--primary);color:#fff;width:45px;height:45px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;font-size:20px;display:none;transition:0.3s;}
+    #scrollTop:hover {background:#00cec9;transform:scale(1.1);}
+
+    @media(max-width:768px){
+      .hero-text h1{font-size:36px;}
+      .timeline::before{left:10px;}
+      .timeline-item{width:100%;padding-left:60px;padding-right:25px;margin-bottom:40px;}
+      .timeline-item:nth-child(even){left:0;}
+      .timeline-item::after{left:0;}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <a href="#" class="logo">ياسر<span></span></a>
+      <div class="nav-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#about">عني</a>
+        <a href="#skills">المهارات</a>
+        <a href="#timeline">التعليم</a>
+        <a href="#projects">المشاريع</a>
+        <a href="#contact">اتصل بي</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <div class="hero-text" data-aos="fade-right">
+      <h1>ياسر <span>العبدلي</span></h1>
+      <p><span id="typed"></span></p>
+      <button class="btn-download" id="downloadCV"><i class="fa-solid fa-download"></i> تحميل السيرة الذاتية</button>
+    </div>
+    <div class="hero-img" data-aos="fade-left">
+      <img src="images/services.webp" alt="صورة ياسر العبدلي">
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" data-aos="fade-up">
+    <h2 class="section-title">من أنا؟</h2>
+    <p style="text-align:center;max-width:850px;margin:auto;color:var(--muted);line-height:1.9;">
+      أنا ياسر نعمان العبدلي طالب تقنية معلومات. أطمح لبناء مستقبلي المهني في مجال تطوير البرمجيات وتحليل النظم،
+      وأملك شغفاً بالتقنية وحباً للتعلم المستمر.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">المهارات</h2>
+    <div class="skills-grid">
+      <div class="skill-card" data-aos="zoom-in"><i class="fa-solid fa-code"></i><h3>HTML & CSS</h3></div>
+      <div class="skill-card" data-aos="zoom-in"><i class="fa-brands fa-js"></i><h3>JavaScript</h3></div>
+      <div class="skill-card" data-aos="zoom-in"><i class="fa-brands fa-python"></i><h3>Python</h3></div>
+      <div class="skill-card" data-aos="zoom-in"><i class="fa-solid fa-database"></i><h3>MySQL</h3></div>
+      <div class="skill-card" data-aos="zoom-in"><i class="fa-solid fa-pen-nib"></i><h3>UI/UX Design</h3></div>
+      <div class="skill-card" data-aos="zoom-in"><i class="fa-solid fa-network-wired"></i><h3>Project Management</h3></div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline">
+    <h2 class="section-title">التعليم</h2>
+    <div class="timeline">
+      <div class="timeline-item" data-aos="fade-left">
+        <h3>2022 - الآن</h3>
+        <p>طالب بكالوريوس تقنية معلومات</p>
+      </div>
+      <div class="timeline-item" data-aos="fade-right">
+        <h3>2019 - 2022</h3>
+        <p>الثانوية العامة - القسم العلمي</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title">المشاريع</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-aos="fade-up">
+        <h3>نظام إدارة المهام</h3>
+        <p>تطبيق ويب بسيط لتنظيم المهام اليومية باستخدام HTML وCSS وJavaScript.</p>
+      </div>
+      <div class="project-card" data-aos="fade-up">
+        <h3>موقع شخصي</h3>
+        <p>تصميم وبرمجة موقع شخصي لعرض السيرة الذاتية والمشاريع الخاصة بي.</p>
+      </div>
+      <div class="project-card" data-aos="fade-up">
+        <h3>نظام إدارة طلاب</h3>
+        <p>واجهة مستخدم لنظام إدارة طلاب جامعة باستخدام HTML/CSS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title">اتصل بي</h2>
+    <div class="social-links" data-aos="zoom-in">
+      <a href="tel:+967734042308"><i class="fa-solid fa-phone"></i></a>
+      <a href="https://wa.me/96711782012"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/Yasser49/"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 ياسر العبدلي. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <!-- Scroll to top -->
+  <div id="scrollTop"><i class="fa-solid fa-arrow-up"></i></div>
+
+  <!-- Scripts -->
+  <script>
+    // Typed.js
+    new Typed("#typed", {
+      strings: ["مطور واجهات مستخدم", "طالب تقنية معلومات", "شغوف بالتقنية"],
+      typeSpeed: 70,
+      backSpeed: 40,
+      loop: true
+    });
+
+    // AOS init
+    AOS.init({ duration: 1000, once: true });
+
+    // Scroll to top
+    const scrollTop = document.getElementById("scrollTop");
+    window.addEventListener("scroll", () => {
+      scrollTop.style.display = window.scrollY > 300 ? "flex" : "none";
+    });
+    scrollTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Generate PDF CV
+    document.getElementById("downloadCV").addEventListener("click", function () {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(20);
+      doc.text("السيرة الذاتية - أسامة مصالحه", 105, 20, { align: "center" });
+
+      doc.setFontSize(12);
+      doc.setFont("helvetica", "normal");
+      doc.text("الاسم: ياسر نعمان العبدلي", 20, 40);
+      doc.text("التخصص: تقنية المعلومات", 20, 50);
+      doc.text("الهاتف: +967734042308", 20, 60);
+      doc.text("البريد: Yasser49@email.com", 20, 70);
+
+      // Skills
+      doc.setFont("helvetica", "bold");
+      doc.text("المهارات:", 20, 90);
+      doc.setFont("helvetica", "normal");
+      ["HTML & CSS", "JavaScript", "Python", "MySQL", "UI/UX Design", "Project Management"]
+        .forEach((s, i) => doc.text(`- ${s}`, 30, 100 + i * 10));
+
+      // Education
+      doc.setFont("helvetica", "bold");
+      doc.text("التعليم:", 20, 170);
+      doc.setFont("helvetica", "normal");
+      doc.text("- 2022 - الآن: بكالوريوس تقنية معلومات", 30, 180);
+      doc.text("- 2019 - 2022: الثانوية العامة - علمي", 30, 190);
+
+      // Projects
+      doc.setFont("helvetica", "bold");
+      doc.text("المشاريع:", 20, 210);
+      doc.setFont("helvetica", "normal");
+      doc.text("- نظام إدارة المهام", 30, 220);
+      doc.text("- موقع شخصي (Portfolio)", 30, 230);
+      doc.text("- نظام إدارة طلاب", 30, 240);
+
+      doc.save("Osama_CV.pdf");
+    });
+  </script>
+</body>
+</html>

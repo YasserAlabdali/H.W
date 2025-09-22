@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>home work</title>
+</head>
+<body style="background-color: rgb(123, 234, 241);">
+    <form action="" method="post">
+        <fieldset >
+            <legend>لتسجيل الدخول</legend>
+            <div>
+                <label for="f-n">الاسم الاول:</label>
+                <input type="text" id="f-n" placeholder="الاسم الاول" required>
+                <label for="l-n">اللقب:</label>
+                <input type="text" id="l-n" placeholder="اللقب" required>
+            </div>
+            <div>
+                <label for="address">العنوان:</label>
+                <br>
+                <input id="address" type="text" placeholder="العنوان" required>
+                <label for="password">اكتب الرمز:</label>
+                <input type="password" name="password" id="password" placeholder="اكتب الرمز" required>
+                <label for="apassword">اعد كتابة الرمز:</label>
+                <input type="password" name="apassword" id="apassword" placeholder="اعد كتابة الرمز " required>
+            </div>
+            <div>
+                <label>الجنس </label>
+                <input type="radio" name="ginder" id="man" >
+                <label for="man">ذكر</label>
+                <input type="radio" name="ginder" id="wemen" >
+                <label for="wemen">انثى</label>
+                
+            </div>
+            <div>
+                <label for="date">تاريخ الميلاد:</label>
+                <br>
+                <input type="date" name="date" id="date" required>
+            </div>
+            <div>
+                <input type="checkbox" name="q1" id="q1">
+                <label for="q1">هل انت مسلم</label>
+                <br>
+                <input type="checkbox" name="q2" id="q2">
+                <label for="q2">هل تجيد اللغة العربية</label>
+                <br>
+                <input type="checkbox" name="q3" id="q3">
+                <label for="q3">هل تجيد اللغة الانجليزية</label>
+            </div>
+            <div>
+                <label for="color">لونك المفضل</label>
+                <input type="color" id="color" name="color">
+                <label for="img">تحميل صورة شخصية:</label>
+                <input type="file" name="img" id="img" required>
+
+                <button type="submit">إرسال</button>
+                <button type="reset">مسح</button>
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>
